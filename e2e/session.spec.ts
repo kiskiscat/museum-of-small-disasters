@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test("Open a curated show through its visitor link", async ({ page, context }) => {
+test('Open a curated show through its visitor link', async ({ page, context }) => {
   await page.goto('/');
   await expect(
     page.getByRole('heading', { name: 'Museum of Small Disasters', exact: true }),

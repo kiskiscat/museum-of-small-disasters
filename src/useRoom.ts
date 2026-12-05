@@ -3,7 +3,9 @@ import { roomId, roomLink, request, message } from './client';
 import { useEffect, useRef, useState } from 'react';
 export function useRoom() {
   const [view, setView] = useState<RoomView | null>(null);
-  const [error, setError] = useState('');
+  const [actionError, setError] = useState('');
+  const [readError, setReadError] = useState('');
+  const error = actionError || readError;
   const [busy, setBusy] = useState(false);
   const revision = useRef(0);
   async function refresh() {
@@ -11,9 +13,12 @@ export function useRoom() {
     const version = ++revision.current;
     try {
       const next = await request<RoomView>('/' + encodeURIComponent(roomId));
-      if (version === revision.current) setView(next);
+      if (version === revision.current) {
+        setView(next);
+        setReadError('');
+      }
     } catch (e) {
-      if (version === revision.current) setError(message(e));
+      if (version === revision.current) setReadError(message(e));
     }
   }
   useEffect(() => {
