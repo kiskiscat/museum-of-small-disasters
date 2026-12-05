@@ -2,6 +2,8 @@
 
 Curate a three-piece exhibition of everyday mishaps.
 
+[Open the live demo](https://kiskiscat-museum-of-small-disasters.tuftedcacao7.chatgpt.site)
+
 ![Museum of Small Disasters running in Chromium](docs/preview.png)
 
 ## Curate a room
@@ -46,3 +48,9 @@ pnpm test:e2e
 Five catalogue objects and three places per show. A published selection is a saved snapshot.
 
 React · Vite · TypeScript · NestJS · Prisma · SQLite. The heading typeface is Gloock, distributed locally under the [SIL Open Font License](public/fonts/OFL.txt). Code style follows selected naming and typing conventions from the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+
+## Public deployment
+
+The hosted demo runs as a Cloudflare Worker on Sites. D1 stores the shared room data across visits and deployments. The Worker serves the Vite build and implements the same room API as the local NestJS server. The local setup above uses Prisma and SQLite.
+
+Run `pnpm build:site` to build the Worker and its embedded assets. The hosted database schema is in [hosting/schema.ts](hosting/schema.ts), with its versioned migrations under [drizzle](drizzle).
