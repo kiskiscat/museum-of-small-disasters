@@ -1,0 +1,42 @@
+{
+  "name": "museum-of-small-disasters",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm db:setup && pnpm build:api && concurrently -k \"node dist-api/server/main.js\" \"vite\"",
+    "build": "pnpm typecheck && vite build && pnpm build:api",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:setup": "node --env-file=.env scripts/ensure-database.mjs && prisma generate && prisma migrate deploy",
+    "build:api": "tsc -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@prisma/client": "6.19.3",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "vitest": "^3.2.4",
+    "typescript": "~5.9.3",
+    "eslint": "^9.39.0",
+    "typescript-eslint": "^8.46.0",
+    "prettier": "^3.6.2",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.0",
+    "jsdom": "^26.1.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "prisma": "6.19.3",
+    "concurrently": "^9.2.0"
+  }
+}
